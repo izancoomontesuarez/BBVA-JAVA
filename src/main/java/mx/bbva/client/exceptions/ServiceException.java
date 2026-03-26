@@ -62,4 +62,13 @@ public class ServiceException extends Exception {
         super(message, cause);
     }
 
+    @Override
+    public String getMessage() {
+        String message = super.getMessage();
+        if (message == null && this.description != null) {
+            return this.description;
+        }
+        return message;
+    }
+
 }
