@@ -36,6 +36,7 @@ import org.apache.http.config.ConnectionConfig;
 import org.apache.http.config.RegistryBuilder;
 import org.apache.http.conn.HttpClientConnectionManager;
 import org.apache.http.conn.socket.ConnectionSocketFactory;
+import org.apache.http.conn.socket.PlainConnectionSocketFactory;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.conn.ssl.SSLContextBuilder;
 import org.apache.http.entity.ContentType;
@@ -48,6 +49,7 @@ import org.apache.http.message.BasicHeader;
 import org.apache.http.util.EntityUtils;
 
 import javax.net.ssl.SSLContext;
+import java.io.Closeable;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URI;
@@ -65,7 +67,7 @@ import java.util.Map.Entry;
  * @see HttpServiceClient
  */
 @Slf4j
-public class DefaultHttpServiceClient implements HttpServiceClient {
+public class DefaultHttpServiceClient implements HttpServiceClient, Closeable {
 
     private static final String AGENT = "bbva-java/";
 
@@ -126,10 +128,14 @@ public class DefaultHttpServiceClient implements HttpServiceClient {
 
         if (requirePoolManager) {
             manager = new PoolingHttpClientConnectionManager(
-                    RegistryBuilder.<ConnectionSocketFactory>create().register("https", sslSocketFactory).build());
+                    RegistryBuilder.<ConnectionSocketFactory>create()
+                            .register("http", PlainConnectionSocketFactory.getSocketFactory())
+                            .register("https", sslSocketFactory).build());
         } else {
             manager = new BasicHttpClientConnectionManager(
-                    RegistryBuilder.<ConnectionSocketFactory>create().register("https", sslSocketFactory).build());
+                    RegistryBuilder.<ConnectionSocketFactory>create()
+                            .register("http", PlainConnectionSocketFactory.getSocketFactory())
+                            .register("https", sslSocketFactory).build());
         }
 
         this.requestConfig = RequestConfig.custom().setConnectTimeout(connectionTimeout)
@@ -209,7 +215,7 @@ public class DefaultHttpServiceClient implements HttpServiceClient {
     @Override
     public HttpServiceResponse post(final String url, final String json) throws ServiceUnavailableException {
         HttpPost request = new HttpPost(URI.create(url));
-        request.setEntity(new StringEntity(json, Consts.UTF_8.name()));
+        request.setEntity(new StringEntity(json, ContentType.APPLICATION_JSON));
         return this.executeOperation(request);
     }
 
@@ -252,6 +258,8 @@ public class DefaultHttpServiceClient implements HttpServiceClient {
     }
 
     protected CloseableHttpResponse callService(final HttpRequestBase request) throws ServiceUnavailableException {
+        // Important: requestConfig must be set per-request because setConnectionTimeout/setSocketTimeout
+        // update this field after the HttpClient has been built with the original default config.
         request.setConfig(this.requestConfig);
         CloseableHttpResponse response;
         try {
@@ -262,6 +270,11 @@ public class DefaultHttpServiceClient implements HttpServiceClient {
             throw new ServiceUnavailableException(e);
         }
         return response;
+    }
+
+    @Override
+    public void close() throws IOException {
+        this.httpClient.close();
     }
 
     protected HttpServiceResponse createResult(final HttpResponse response) throws ParseException,

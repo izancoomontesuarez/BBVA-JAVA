@@ -35,7 +35,7 @@ public class SearchParams extends PaginationParams {
 
     private static final int DEFAULT_LIMIT_SIZE = 10;
 
-    private final SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+    private static final String DATE_FORMAT = "yyyy-MM-dd";
 
     public static SearchParams search() {
         return new SearchParams();
@@ -45,18 +45,22 @@ public class SearchParams extends PaginationParams {
         this.limit(DEFAULT_LIMIT_SIZE);
     }
 
+    private String formatDate(final Date date) {
+        return new SimpleDateFormat(DATE_FORMAT).format(date);
+    }
+
     public SearchParams creation(final Date date) {
-        this.params.put("creation", this.format.format(date));
+        this.params.put("creation", this.formatDate(date));
         return this;
     }
 
     public SearchParams creationLte(final Date date) {
-        this.params.put("creation[lte]", this.format.format(date));
+        this.params.put("creation[lte]", this.formatDate(date));
         return this;
     }
 
     public SearchParams creationGte(final Date date) {
-        this.params.put("creation[gte]", this.format.format(date));
+        this.params.put("creation[gte]", this.formatDate(date));
         return this;
     }
 

@@ -9,13 +9,24 @@ public class ParameterBuilder {
     /**
      * Method to pass the parameters to a map
      */
-    public Map<String, Object> AsMap(List<Parameter> params) {
+    public Map<String, Object> asMap(List<Parameter> params) {
         Map<String, Object> paramsAsMap = new HashMap<String, Object>();
         for (Parameter param : params) {
-            paramsAsMap.putAll(instanceSingleParameter(param));
-            paramsAsMap.putAll(instanceContainer(param));
+            if (param instanceof SingleParameter) {
+                paramsAsMap.putAll(instanceSingleParameter(param));
+            } else if (param instanceof ParameterContainer) {
+                paramsAsMap.putAll(instanceContainer(param));
+            }
         }
         return paramsAsMap;
+    }
+
+    /**
+     * @deprecated Use {@link #asMap(List)} instead.
+     */
+    @Deprecated
+    public Map<String, Object> AsMap(List<Parameter> params) {
+        return asMap(params);
     }
 
     private Map<String, Object> instanceSingleParameter(Parameter parameter) {

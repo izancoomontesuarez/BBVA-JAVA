@@ -73,7 +73,7 @@ public class ChargeOperations extends ServiceOperations {
      */
     public HashMap create(final List<Parameter> params) throws ServiceException, ServiceUnavailableException {
         String path = String.format(FOR_MERCHANT_PATH, this.getMerchantId());
-        return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
+        return this.getJsonClient().post(path, parameterBuilder.asMap(params), HashMap.class);
     }
 
     /**
@@ -88,7 +88,7 @@ public class ChargeOperations extends ServiceOperations {
     public HashMap create(final String customerId, List<Parameter> params)
             throws ServiceException, ServiceUnavailableException {
         String path = String.format(FOR_CUSTOMER_PATH, this.getMerchantId(), customerId);
-        return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
+        return this.getJsonClient().post(path, parameterBuilder.asMap(params), HashMap.class);
     }
 
     /**

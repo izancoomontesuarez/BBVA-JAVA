@@ -56,7 +56,7 @@ public class TokenOperations extends ServiceOperations {
      */
     public HashMap create(final List<Parameter> params) throws ServiceException, ServiceUnavailableException {
         String path = String.format(BASE_PATH, this.getMerchantId());
-        return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
+        return this.getJsonClient().post(path, parameterBuilder.asMap(params), HashMap.class);
     }
 
     /**

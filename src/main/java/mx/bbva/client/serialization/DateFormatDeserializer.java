@@ -51,10 +51,7 @@ public class DateFormatDeserializer implements JsonDeserializer<Date>, JsonSeria
         return new SimpleDateFormat("yyyy-MM-dd").parse(date);
     }
 
-    /**
-     * Parse the date using the ISO8601DateParser from Apache. Synchronized since it's not thread-safe.
-     */
-    private synchronized Date parseISO8601(final String date) throws ParseException {
+    private Date parseISO8601(final String date) throws ParseException {
         return ISO8601DateParser.parse(date);
     }
 
