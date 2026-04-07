@@ -75,7 +75,7 @@ public class DefaultHttpServiceClient implements HttpServiceClient {
 
     private final String userAgent;
 
-    private RequestConfig requestConfig;
+    private volatile RequestConfig requestConfig;
 
     @Setter
     private String key;
@@ -209,7 +209,7 @@ public class DefaultHttpServiceClient implements HttpServiceClient {
     @Override
     public HttpServiceResponse post(final String url, final String json) throws ServiceUnavailableException {
         HttpPost request = new HttpPost(URI.create(url));
-        request.setEntity(new StringEntity(json, Consts.UTF_8.name()));
+        request.setEntity(new StringEntity(json, ContentType.APPLICATION_JSON));
         return this.executeOperation(request);
     }
 

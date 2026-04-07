@@ -71,7 +71,8 @@ public class ChargeOperations extends ServiceOperations {
      * @throws ServiceException            When BBVA returns an error response
      * @throws ServiceUnavailableException When an unexpected communication error occurs.
      */
-    public HashMap create(final List<Parameter> params) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> create(final List<Parameter> params) throws ServiceException, ServiceUnavailableException {
         String path = String.format(FOR_MERCHANT_PATH, this.getMerchantId());
         return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
     }
@@ -85,7 +86,8 @@ public class ChargeOperations extends ServiceOperations {
      * @throws ServiceException            When BBVA returns an error response
      * @throws ServiceUnavailableException When an unexpected communication error occurs
      */
-    public HashMap create(final String customerId, List<Parameter> params)
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> create(final String customerId, List<Parameter> params)
             throws ServiceException, ServiceUnavailableException {
         String path = String.format(FOR_CUSTOMER_PATH, this.getMerchantId(), customerId);
         return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
@@ -94,7 +96,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * This will return a specific charge merchant level
      */
-    public HashMap get(final String transactionId) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> get(final String transactionId) throws ServiceException, ServiceUnavailableException {
         String path = String.format(GET_FOR_MERCHANT_PATH, this.getMerchantId(), transactionId);
         return this.getJsonClient().get(path, HashMap.class);
     }
@@ -102,7 +105,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * This will return a specific charge customer level
      */
-    public HashMap get(final String customerId, final String transactionId) throws ServiceException,
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> get(final String customerId, final String transactionId) throws ServiceException,
             ServiceUnavailableException {
         String path = String.format(GET_FOR_CUSTOMER_PATH, this.getMerchantId(), customerId, transactionId);
         return this.getJsonClient().get(path, HashMap.class);
@@ -111,7 +115,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * Refund Merchant Level
      */
-    public HashMap refund(final RefundParams params) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> refund(final RefundParams params) throws ServiceException, ServiceUnavailableException {
         String path = String.format(REFUND_FOR_MERCHANT_PATH, this.getMerchantId(), params.getChargeId());
         return this.getJsonClient().post(path, params.asMap(), HashMap.class);
     }
@@ -119,7 +124,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * Refund Customer Level
      */
-    public HashMap refund(final String customerId, final RefundParams params) throws ServiceException,
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> refund(final String customerId, final RefundParams params) throws ServiceException,
             ServiceUnavailableException {
         String path = String.format(REFUND_FOR_CUSTOMER_PATH, this.getMerchantId(), customerId, params.getChargeId());
         return this.getJsonClient().post(path, params.asMap(), HashMap.class);
@@ -128,7 +134,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * Confirms a charge that was made with the option capture set to false.
      */
-    public HashMap confirmCapture(final ConfirmCaptureParams params) throws ServiceException,
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> confirmCapture(final ConfirmCaptureParams params) throws ServiceException,
             ServiceUnavailableException {
         String path = String.format(CAPTURE_FOR_MERCHANT_PATH, this.getMerchantId(), params.getChargeId());
         return this.getJsonClient().post(path, params.asMap(), HashMap.class);
@@ -137,7 +144,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * Confirms a charge that was made with the option capture set to false. Customer Level
      */
-    public HashMap confirmCapture(final String customerId, final ConfirmCaptureParams params)
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> confirmCapture(final String customerId, final ConfirmCaptureParams params)
             throws ServiceException, ServiceUnavailableException {
         String path = String.format(CAPTURE_FOR_CUSTOMER_PATH, this.getMerchantId(), customerId,
                 params.getChargeId());
@@ -147,7 +155,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * Confirms a charge that was made with the option confirm set to false.
      */
-    public HashMap confirmCharge(final ConfirmChargeParams params) throws ServiceException,
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> confirmCharge(final ConfirmChargeParams params) throws ServiceException,
             ServiceUnavailableException {
         String path = String.format(CONFIRM_FOR_MERCHANT_PATH, this.getMerchantId(), params.getChargeId());
         return this.getJsonClient().post(path, params.asMap(), HashMap.class);
@@ -156,7 +165,8 @@ public class ChargeOperations extends ServiceOperations {
     /**
      * Confirms a charge that was made with the option confirm set to false.
      */
-    public HashMap confirmCharge(final String customerId, final ConfirmChargeParams params) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> confirmCharge(final String customerId, final ConfirmChargeParams params) throws ServiceException, ServiceUnavailableException {
         String path = String.format(CONFIRM_FOR_CUSTOMER_PATH, this.getMerchantId(), customerId,
                 params.getChargeId());
         return this.getJsonClient().post(path, params.asMap(), HashMap.class);

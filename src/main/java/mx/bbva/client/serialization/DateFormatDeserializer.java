@@ -52,9 +52,9 @@ public class DateFormatDeserializer implements JsonDeserializer<Date>, JsonSeria
     }
 
     /**
-     * Parse the date using the ISO8601DateParser from Apache. Synchronized since it's not thread-safe.
+     * Parse the date using the ISO8601DateParser from Apache. Thread-safe via ThreadLocal in ISO8601DateParser.
      */
-    private synchronized Date parseISO8601(final String date) throws ParseException {
+    private Date parseISO8601(final String date) throws ParseException {
         return ISO8601DateParser.parse(date);
     }
 

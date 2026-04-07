@@ -36,7 +36,12 @@ public class ISO8601DateParser {
     // 2004-06-14T19:GMT20:30Z
     // 2004-06-20T06:GMT22:01Z
 
-    private static SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssz", Locale.ENGLISH);
+    private static final ThreadLocal<SimpleDateFormat> df = new ThreadLocal<SimpleDateFormat>() {
+        @Override
+        protected SimpleDateFormat initialValue() {
+            return new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssz", Locale.ENGLISH);
+        }
+    };
 
     /**
      * ID to represent the 'GMT' string
@@ -111,8 +116,8 @@ public class ISO8601DateParser {
 
     }
 
-    private static synchronized Date parseDate(final String input) throws ParseException {
-        return df.parse(input);
+    private static Date parseDate(final String input) throws ParseException {
+        return df.get().parse(input);
     }
 
     /**

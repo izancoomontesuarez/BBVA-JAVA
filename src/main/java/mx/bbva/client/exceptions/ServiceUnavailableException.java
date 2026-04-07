@@ -17,7 +17,7 @@ package mx.bbva.client.exceptions;
 
 public class ServiceUnavailableException extends Exception {
 
-    private static final long serialVersionUID = -7388627000694002585L;
+    private static final long serialVersionUID = -4514920853206785312L;
 
     public ServiceUnavailableException(final String message) {
         super(message);
