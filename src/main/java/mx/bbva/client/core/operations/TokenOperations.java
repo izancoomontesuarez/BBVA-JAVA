@@ -54,7 +54,8 @@ public class TokenOperations extends ServiceOperations {
      * @param params Objeto contenedor de la información para la creación del token
      * @return Regresa el mismo objeto Token, pero con el id y tarjeta
      */
-    public HashMap create(final List<Parameter> params) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> create(final List<Parameter> params) throws ServiceException, ServiceUnavailableException {
         String path = String.format(BASE_PATH, this.getMerchantId());
         return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
     }
@@ -65,7 +66,8 @@ public class TokenOperations extends ServiceOperations {
      * @param id Identificador único del token
      * @return Regresa un objeto Token
      */
-    public HashMap get(final String id) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> get(final String id) throws ServiceException, ServiceUnavailableException {
         String path = String.format(GET_PATH, this.getMerchantId(), id);
         return this.getJsonClient().get(path, HashMap.class);
     }

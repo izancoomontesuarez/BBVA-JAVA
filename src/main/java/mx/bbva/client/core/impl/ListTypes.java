@@ -51,6 +51,8 @@ public class ListTypes {
         }.getType());
         map.put(PaymentPlan.class, new TypeToken<List<PaymentPlan>>() {
         }.getType());
+        map.put(HashMap.class, new TypeToken<List<HashMap>>() {
+        }.getType());
 
         TYPES_MAP = Collections.unmodifiableMap(map);
     }

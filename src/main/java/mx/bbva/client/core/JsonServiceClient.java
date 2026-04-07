@@ -73,6 +73,7 @@ public class JsonServiceClient {
     public JsonServiceClient(final String location, final String merchantId, final String key,final String publicIp,
                              final JsonSerializer serializer, final HttpServiceClient httpClient) {
         this.validateParameters(location, merchantId, publicIp);
+        this.validateKey(key);
         String url = this.getUrl(location);
         this.root = url;
         this.merchantId = merchantId;
@@ -89,15 +90,23 @@ public class JsonServiceClient {
         if (merchantId == null) {
             throw new IllegalArgumentException("Merchant ID can't be null");
         }
-        if (publicIp == null|| publicIp.isEmpty()) {
+        if (publicIp == null || publicIp.isEmpty()) {
             throw new IllegalArgumentException("Public Ip can't be null or empty");
+        }
+    }
+
+    private void validateKey(final String key) {
+        if (key == null || key.isEmpty()) {
+            throw new IllegalArgumentException("API key can't be null or empty");
         }
     }
 
     private String getUrl(final String location) {
         StringBuilder baseUri = new StringBuilder();
-        if (location.contains("http") || location.contains("https")) {
-            baseUri.append(location.replace("http:", "https:"));
+        if (location.startsWith("https://")) {
+            baseUri.append(location);
+        } else if (location.startsWith("http://")) {
+            baseUri.append(location.replace("http://", "https://"));
         } else {
             baseUri.append("https://").append(location);
         }

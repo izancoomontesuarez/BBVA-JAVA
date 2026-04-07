@@ -52,20 +52,23 @@ public class CustomerOperations extends ServiceOperations {
         return this.getJsonClient().post(path, create, Customer.class);
     }
 
-    public HashMap create(final List<Parameter> params) throws ServiceException,
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> create(final List<Parameter> params) throws ServiceException,
             ServiceUnavailableException {
         String path = String.format(CUSTOMERS_PATH, this.getMerchantId());
         return this.getJsonClient().post(path, parameterBuilder.AsMap(params), HashMap.class);
     }
 
-    public List<HashMap> list(final SearchParams params) throws ServiceException,
+    @SuppressWarnings("unchecked")
+    public List<HashMap<String, Object>> list(final SearchParams params) throws ServiceException,
             ServiceUnavailableException {
         String path = String.format(CUSTOMERS_PATH, this.getMerchantId());
         Map<String, String> map = params == null ? null : params.asMap();
         return this.getJsonClient().list(path, map, HashMap.class);
     }
 
-    public HashMap get(final String customerId) throws ServiceException, ServiceUnavailableException {
+    @SuppressWarnings("unchecked")
+    public HashMap<String, Object> get(final String customerId) throws ServiceException, ServiceUnavailableException {
         String path = String.format(GET_CUSTOMER_PATH, this.getMerchantId(), customerId);
         return this.getJsonClient().get(path, HashMap.class);
     }

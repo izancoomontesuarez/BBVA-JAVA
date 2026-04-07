@@ -1,7 +1,6 @@
 package mx.bbva.client.core.requests.parameters;
 
 import com.google.gson.internal.LinkedTreeMap;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -13,7 +12,6 @@ import java.util.Map;
 @Getter
 @Setter
 @Slf4j
-@Data
 public class ParameterContainer extends Parameter {
     List<Parameter> parameterValues;
 
